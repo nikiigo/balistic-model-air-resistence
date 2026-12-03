@@ -303,7 +303,7 @@ BALLISTICS_ALLOWED_ORIGINS=https://your-domain.example \
 .venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 2 --timeout 30 main:application
 ```
 
-To run it as a systemd service, create `/etc/systemd/system/ballistics.service`:
+To run it as a systemd service, create `/etc/systemd/system/ballistics.service`. The example allowlist covers the live site's two HTTPS origins. For another deployment, use the origins where the simulator is served.
 
 ```ini
 [Unit]
@@ -316,7 +316,7 @@ User=YOUR_USER
 WorkingDirectory=/absolute/path/to/balistic-model-air-resistence
 Environment=BALLISTICS_PUBLIC_MODE=1
 Environment=BALLISTICS_SESSION_SECRET=change-this-too
-Environment=BALLISTICS_ALLOWED_ORIGINS=https://your-domain.example
+Environment=BALLISTICS_ALLOWED_ORIGINS=https://funmechanics.net,https://funmechanics.net:8443
 # Optional:
 # Environment=BALLISTICS_ENABLE_CHALLENGE=0
 # Optional:
@@ -369,7 +369,7 @@ Deployment notes:
 
 - keep Gunicorn bound to `127.0.0.1:8000`
 - expose only Caddy publicly
-- set `BALLISTICS_ALLOWED_ORIGINS` to your exact HTTPS origin
+- set `BALLISTICS_ALLOWED_ORIGINS` to a comma-separated list of exact HTTPS origins. Include the port for any origin served on a non-default port.
 - keep the browser on the session-cookie + CSRF path; do not blindly inject `X-API-Key` on the public browser route unless you explicitly want every public request proxied upstream as trusted
 - keep TLS termination in Caddy; if you want rate limiting, add it with the mechanism you already use in your Caddy deployment
 
